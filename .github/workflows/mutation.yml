@@ -23,7 +23,7 @@ env:
 jobs:
   mutation:
     name: Mutation sweep (${{ matrix.suite }})
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 60
     strategy:
       fail-fast: false
