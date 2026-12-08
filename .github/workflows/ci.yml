@@ -51,7 +51,7 @@ env:
 jobs:
   changes:
     name: Classify changes
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 5
     permissions:
       contents: read
@@ -136,7 +136,7 @@ jobs:
     name: Static checks
     needs: changes
     if: ${{ !cancelled() && needs.changes.outputs.tier != 'reused' }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - name: Require successful change classification
@@ -209,7 +209,7 @@ jobs:
     needs: changes
     # Full qualification only. Provider lanes wait on fast static, not this job.
     if: needs.changes.outputs.tier == 'full' && needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -274,7 +274,7 @@ jobs:
     name: Python producer tests
     needs: changes
     if: needs.changes.outputs.python == 'true' && needs.changes.outputs.tier == 'fast'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -295,7 +295,7 @@ jobs:
     name: Source tests
     needs: changes
     if: needs.changes.outputs.code == 'true' && needs.changes.outputs.tier == 'fast'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -323,7 +323,7 @@ jobs:
     name: Test shard (${{ matrix.shard }})
     needs: [changes, build]
     if: needs.changes.outputs.code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 30
     strategy:
       # Failed PRs release the remaining matrix slots; qualification retains
@@ -376,7 +376,7 @@ jobs:
     name: Reverse tools quality
     needs: [changes, static]
     if: needs.changes.outputs.reverse_tools == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -424,7 +424,7 @@ jobs:
       needs.changes.outputs.agentenv == 'true' ||
       needs.changes.outputs.packet_capture == 'true' ||
       needs.changes.outputs.signal_recording == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     permissions:
       contents: read
@@ -506,7 +506,7 @@ jobs:
     name: Portable tests
     needs: [changes, test-source, test-shard]
     if: ${{ !cancelled() && needs.changes.outputs.tier != 'reused' }}
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - name: Require successful change classification
@@ -629,7 +629,7 @@ jobs:
     name: Source-built conformance fixtures
     needs: [changes, static]
     if: needs.changes.outputs.fixtures == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -640,7 +640,7 @@ jobs:
     name: Build bundled Windows x64 native controls
     needs: [changes, static]
     if: needs.changes.outputs.runtime == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -757,7 +757,7 @@ jobs:
     name: Real Apple artifact CLI/MCP E2E
     needs: [changes, static, build]
     if: needs.changes.outputs.apple == 'true'
-    runs-on: macos-15
+    runs-on: runcloud-macos-arm64
     # Passing runs take 10-15 minutes on macOS runners of varying speed, so a
     # 15-minute budget cancelled about a third of runs. Keep a hang bounded.
     timeout-minutes: 25
@@ -831,7 +831,7 @@ jobs:
     name: Reconstruction readiness
     needs: [changes, static]
     if: needs.changes.outputs.readiness == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -1012,7 +1012,7 @@ jobs:
     name: Documentation
     needs: changes
     if: needs.changes.outputs.docs == 'true'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -1212,7 +1212,7 @@ jobs:
         ghidra_bridge,
         website,
       ]
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

@@ -22,7 +22,7 @@ concurrency:
 jobs:
   prepare:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 10
     permissions:
       contents: read
@@ -97,7 +97,7 @@ jobs:
 
   deploy:
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 15
     permissions:
       contents: read

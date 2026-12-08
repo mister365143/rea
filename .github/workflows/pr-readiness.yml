@@ -28,7 +28,7 @@ concurrency:
 jobs:
   readiness:
     name: Validate author declaration
-    runs-on: ubuntu-24.04
+    runs-on: runcloud-standard-4
     timeout-minutes: 3
     permissions:
       contents: read

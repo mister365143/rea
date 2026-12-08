@@ -23,7 +23,7 @@ jobs:
     # this workflow; default setup rejects advanced CodeQL result uploads.
     if: vars.REA_CODEQL_ADVANCED == 'true'
     name: Analyze production (${{ matrix.language }})
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     timeout-minutes: 45
     permissions:
       contents: read
